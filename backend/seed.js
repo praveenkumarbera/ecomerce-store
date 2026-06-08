@@ -6,62 +6,57 @@ const User = require('./models/User');
 dotenv.config();
 
 const products = [
-  {
-    name: 'Wireless Noise-Cancelling Headphones',
-    description: 'Premium audio experience with 30-hour battery life and active noise cancellation.',
-    price: 299.99, originalPrice: 399.99, category: 'Electronics',
-    image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500',
-    brand: 'SoundMax', stock: 50, rating: 4.5, numReviews: 128, isFeatured: true,
-  },
-  {
-    name: 'Slim Fit Cotton T-Shirt',
-    description: '100% organic cotton, breathable and comfortable for everyday wear.',
-    price: 29.99, originalPrice: 39.99, category: 'Clothing',
-    image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500',
-    brand: 'UrbanWear', stock: 200, rating: 4.2, numReviews: 85, isFeatured: true,
-  },
-  {
-    name: 'The Art of Programming',
-    description: 'A comprehensive guide to modern software development practices.',
-    price: 49.99, category: 'Books',
-    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500',
-    brand: 'TechPress', stock: 75, rating: 4.8, numReviews: 210, isFeatured: false,
-  },
-  {
-    name: 'Smart Home Security Camera',
-    description: '4K resolution, night vision, motion detection with cloud storage.',
-    price: 149.99, originalPrice: 199.99, category: 'Electronics',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500',
-    brand: 'SecureCam', stock: 30, rating: 4.3, numReviews: 67, isFeatured: true,
-  },
-  {
-    name: 'Yoga Mat Pro',
-    description: 'Non-slip, eco-friendly yoga mat with alignment lines. 6mm thick.',
-    price: 59.99, category: 'Sports',
-    image: 'https://images.unsplash.com/photo-1601925228874-70b0d8c1f9fa?w=500',
-    brand: 'FlexFit', stock: 100, rating: 4.6, numReviews: 143, isFeatured: true,
-  },
-  {
-    name: 'Stainless Steel Water Bottle',
-    description: 'Keep drinks cold for 24h or hot for 12h. BPA-free, 32oz.',
-    price: 34.99, category: 'Sports',
-    image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500',
-    brand: 'HydroLife', stock: 150, rating: 4.7, numReviews: 290, isFeatured: false,
-  },
-  {
-    name: 'Luxury Face Serum',
-    description: 'Vitamin C and hyaluronic acid blend for radiant, youthful skin.',
-    price: 89.99, originalPrice: 120.00, category: 'Beauty',
-    image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500',
-    brand: 'GlowLab', stock: 80, rating: 4.4, numReviews: 178, isFeatured: true,
-  },
-  {
-    name: 'Mechanical Gaming Keyboard',
-    description: 'RGB backlit, tactile switches, N-key rollover, USB-C.',
-    price: 129.99, originalPrice: 159.99, category: 'Electronics',
-    image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500',
-    brand: 'KeyCraft', stock: 45, rating: 4.5, numReviews: 93, isFeatured: false,
-  },
+  { name: 'Sony WH-1000XM5 Headphones', description: 'Industry-leading noise cancellation with 30-hour battery life and crystal clear sound.', price: 24999, originalPrice: 34990, category: 'Electronics', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500', brand: 'Sony', stock: 50, rating: 4.8, numReviews: 2341, isFeatured: true },
+  { name: 'boAt Rockerz 450 Bluetooth Headphones', description: 'Super Extra Bass, 15 hours playback, foldable design with soft padded earcups.', price: 1299, originalPrice: 2990, category: 'Electronics', image: 'https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500', brand: 'boAt', stock: 200, rating: 4.2, numReviews: 18500, isFeatured: true },
+  { name: 'Samsung 43" 4K Smart TV', description: '4K UHD Crystal Display, built-in Alexa, multiple streaming apps.', price: 32999, originalPrice: 42900, category: 'Electronics', image: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829e1?w=500', brand: 'Samsung', stock: 25, rating: 4.5, numReviews: 5672, isFeatured: true },
+  { name: 'Apple AirPods 3rd Generation', description: 'Spatial audio, adaptive EQ, 30 hours total battery with charging case.', price: 14999, originalPrice: 19900, category: 'Electronics', image: 'https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500', brand: 'Apple', stock: 80, rating: 4.6, numReviews: 9821, isFeatured: true },
+  { name: 'Mi Smart Band 7', description: '1.62 inch AMOLED display, 120 workout modes, SpO2 and heart rate monitor.', price: 2999, originalPrice: 4499, category: 'Electronics', image: 'https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500', brand: 'Xiaomi', stock: 300, rating: 4.3, numReviews: 22000, isFeatured: false },
+  { name: 'Mechanical Gaming Keyboard RGB', description: 'Blue switches, RGB backlit, N-key rollover, USB-C, wrist rest included.', price: 3499, originalPrice: 5999, category: 'Electronics', image: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500', brand: 'Cosmic Byte', stock: 45, rating: 4.4, numReviews: 3200, isFeatured: false },
+  { name: 'Logitech MX Master 3 Mouse', description: 'Advanced wireless mouse, MagSpeed scroll, ergonomic design for all-day comfort.', price: 7495, originalPrice: 9995, category: 'Electronics', image: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500', brand: 'Logitech', stock: 60, rating: 4.7, numReviews: 4500, isFeatured: false },
+  { name: 'JBL Flip 6 Bluetooth Speaker', description: 'Powerful sound, IP67 waterproof, 12 hours playtime, PartyBoost feature.', price: 9999, originalPrice: 13999, category: 'Electronics', image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500', brand: 'JBL', stock: 70, rating: 4.6, numReviews: 7800, isFeatured: true },
+  { name: 'HP 15 Laptop Intel Core i5', description: '15.6 inch FHD display, 8GB RAM, 512GB SSD, Windows 11, backlit keyboard.', price: 49999, originalPrice: 62990, category: 'Electronics', image: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500', brand: 'HP', stock: 30, rating: 4.4, numReviews: 3100, isFeatured: true },
+  { name: 'Canon EOS 1500D DSLR Camera', description: '24.1MP sensor, Full HD video, Wi-Fi connectivity, 18-55mm lens included.', price: 34995, originalPrice: 44995, category: 'Electronics', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500', brand: 'Canon', stock: 20, rating: 4.7, numReviews: 2100, isFeatured: true },
+  { name: 'Anker 65W GaN Charger', description: 'Compact 3-port fast charger, USB-C PD, supports MacBook, iPhone, Android.', price: 2499, originalPrice: 3499, category: 'Electronics', image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500', brand: 'Anker', stock: 200, rating: 4.5, numReviews: 5600, isFeatured: false },
+  { name: 'Portronics Kronos Smartwatch', description: '1.39 inch display, health monitoring, 7-day battery, multiple sport modes.', price: 1799, originalPrice: 3999, category: 'Electronics', image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500', brand: 'Portronics', stock: 150, rating: 3.9, numReviews: 4300, isFeatured: false },
+  { name: 'Allen Solly Slim Fit Formal Shirt', description: 'Premium cotton blend, wrinkle-resistant, perfect for office and events.', price: 1299, originalPrice: 2199, category: 'Clothing', image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500', brand: 'Allen Solly', stock: 150, rating: 4.3, numReviews: 4200, isFeatured: true },
+  { name: 'Levis 511 Slim Fit Jeans', description: 'Classic slim fit, stretchable denim, available in multiple washes.', price: 2999, originalPrice: 4299, category: 'Clothing', image: 'https://images.unsplash.com/photo-1542272454315-4c01d7abdf4a?w=500', brand: 'Levis', stock: 200, rating: 4.5, numReviews: 9800, isFeatured: true },
+  { name: 'Nike Dri-FIT Running T-Shirt', description: 'Moisture-wicking fabric, lightweight, breathable mesh panels.', price: 1495, originalPrice: 1995, category: 'Clothing', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500', brand: 'Nike', stock: 300, rating: 4.4, numReviews: 6700, isFeatured: false },
+  { name: 'W Womens Kurta Set', description: 'Cotton kurta with palazzo, floral print, perfect for festive occasions.', price: 1799, originalPrice: 2999, category: 'Clothing', image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500', brand: 'W', stock: 120, rating: 4.2, numReviews: 3400, isFeatured: true },
+  { name: 'Puma Mens Hoodie', description: 'Fleece lined, kangaroo pocket, drawstring hood, casual streetwear.', price: 2199, originalPrice: 3499, category: 'Clothing', image: 'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=500', brand: 'Puma', stock: 180, rating: 4.3, numReviews: 5100, isFeatured: false },
+  { name: 'Fabindia Cotton Saree', description: 'Handwoven pure cotton saree with traditional block print border.', price: 2499, originalPrice: 3500, category: 'Clothing', image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500', brand: 'Fabindia', stock: 60, rating: 4.6, numReviews: 2200, isFeatured: true },
+  { name: 'Adidas Track Pants', description: '3-stripes design, moisture management, tapered fit with zip pockets.', price: 1999, originalPrice: 2999, category: 'Clothing', image: 'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500', brand: 'Adidas', stock: 220, rating: 4.2, numReviews: 7800, isFeatured: false },
+  { name: 'Park Avenue Mens Blazer', description: 'Single breasted, slim fit, premium polyester blend, formal and semi-formal.', price: 4999, originalPrice: 7999, category: 'Clothing', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500', brand: 'Park Avenue', stock: 40, rating: 4.4, numReviews: 1800, isFeatured: false },
+  { name: 'Jockey Mens Innerwear Pack of 3', description: 'Skin-friendly cotton blend, tagless comfort, moisture management.', price: 599, originalPrice: 899, category: 'Clothing', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500', brand: 'Jockey', stock: 500, rating: 4.5, numReviews: 25000, isFeatured: false },
+  { name: 'Atomic Habits by James Clear', description: 'Proven framework for building good habits and breaking bad ones. Number 1 bestseller.', price: 449, originalPrice: 699, category: 'Books', image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=500', brand: 'Penguin', stock: 200, rating: 4.9, numReviews: 45000, isFeatured: true },
+  { name: 'Rich Dad Poor Dad', description: 'Robert Kiyosakis classic on financial education and building wealth.', price: 299, originalPrice: 495, category: 'Books', image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=500', brand: 'Plata Publishing', stock: 300, rating: 4.7, numReviews: 38000, isFeatured: true },
+  { name: 'The Psychology of Money', description: 'Timeless lessons on wealth, greed, and happiness by Morgan Housel.', price: 399, originalPrice: 599, category: 'Books', image: 'https://images.unsplash.com/photo-1592496431122-2349e0fbc666?w=500', brand: 'Harriman House', stock: 150, rating: 4.8, numReviews: 22000, isFeatured: true },
+  { name: 'Clean Code by Robert Martin', description: 'A handbook of agile software craftsmanship. Essential for every developer.', price: 699, originalPrice: 999, category: 'Books', image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=500', brand: 'Prentice Hall', stock: 100, rating: 4.6, numReviews: 9800, isFeatured: false },
+  { name: 'Wings of Fire by APJ Abdul Kalam', description: 'Autobiography of Indias beloved Missile Man and former President.', price: 199, originalPrice: 295, category: 'Books', image: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?w=500', brand: 'Universities Press', stock: 400, rating: 4.8, numReviews: 52000, isFeatured: true },
+  { name: 'The Alchemist by Paulo Coelho', description: 'A magical story about following your dreams and listening to your heart.', price: 249, originalPrice: 399, category: 'Books', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500', brand: 'HarperCollins', stock: 250, rating: 4.7, numReviews: 41000, isFeatured: false },
+  { name: 'System Design Interview Vol 1', description: 'An insiders guide to cracking system design interviews at top tech companies.', price: 1299, originalPrice: 1999, category: 'Books', image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=500', brand: 'Byte Code LLC', stock: 80, rating: 4.5, numReviews: 6700, isFeatured: false },
+  { name: 'Ikigai The Japanese Secret', description: 'The Japanese secret to a long and happy life. Find your purpose.', price: 299, originalPrice: 499, category: 'Books', image: 'https://images.unsplash.com/photo-1476275466078-4cdc8f858ae4?w=500', brand: 'Penguin Life', stock: 180, rating: 4.6, numReviews: 18000, isFeatured: false },
+  { name: 'Adidas Ultraboost Running Shoes', description: 'Boost cushioning, Primeknit upper, energy return technology for runners.', price: 8999, originalPrice: 13999, category: 'Sports', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500', brand: 'Adidas', stock: 80, rating: 4.6, numReviews: 7800, isFeatured: true },
+  { name: 'Boldfit Yoga Mat 6mm', description: 'Anti-slip, eco-friendly TPE material, alignment lines, carry strap included.', price: 799, originalPrice: 1499, category: 'Sports', image: 'https://images.unsplash.com/photo-1601925228874-70b0d8c1f9fa?w=500', brand: 'Boldfit', stock: 200, rating: 4.4, numReviews: 12000, isFeatured: false },
+  { name: 'Nivia Football Size 5', description: 'Match quality PU outer casing, latex bladder, suitable for all surfaces.', price: 899, originalPrice: 1499, category: 'Sports', image: 'https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=500', brand: 'Nivia', stock: 150, rating: 4.3, numReviews: 5400, isFeatured: false },
+  { name: 'Decathlon Dumbbell Set 10kg', description: 'Set of 2 x 5kg, rubber coated, anti-roll design, perfect for home gym.', price: 1299, originalPrice: 1999, category: 'Sports', image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500', brand: 'Decathlon', stock: 100, rating: 4.5, numReviews: 8900, isFeatured: true },
+  { name: 'Strauss Resistance Bands Set of 5', description: '5 resistance levels, door anchor and handles included, full body workout.', price: 599, originalPrice: 999, category: 'Sports', image: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500', brand: 'Strauss', stock: 250, rating: 4.2, numReviews: 9200, isFeatured: false },
+  { name: 'Milton Steel Water Bottle 1L', description: 'Double wall insulated, keeps cold 24h and hot 12h, leak-proof, BPA free.', price: 699, originalPrice: 1299, category: 'Sports', image: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500', brand: 'Milton', stock: 300, rating: 4.5, numReviews: 21000, isFeatured: false },
+  { name: 'Yonex Badminton Racket', description: 'Carbon graphite frame, lightweight 85g, ideal for intermediate players.', price: 1499, originalPrice: 2499, category: 'Sports', image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?w=500', brand: 'Yonex', stock: 90, rating: 4.4, numReviews: 4300, isFeatured: true },
+  { name: 'Mamaearth Vitamin C Face Serum', description: 'Brightening serum with turmeric, reduces dark spots and pigmentation naturally.', price: 599, originalPrice: 899, category: 'Beauty', image: 'https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=500', brand: 'Mamaearth', stock: 200, rating: 4.3, numReviews: 28000, isFeatured: true },
+  { name: 'Lakme Absolute Matte Lipstick', description: '12-hour stay, intense matte color, moisturizing formula, 30 shades available.', price: 499, originalPrice: 699, category: 'Beauty', image: 'https://images.unsplash.com/photo-1586495777744-4e6232bf2abb?w=500', brand: 'Lakme', stock: 300, rating: 4.2, numReviews: 15000, isFeatured: false },
+  { name: 'Forest Essentials Face Moisturiser', description: 'Ayurvedic luxury moisturiser with sandalwood and rose, SPF 25 protection.', price: 1695, originalPrice: 2295, category: 'Beauty', image: 'https://images.unsplash.com/photo-1611080541599-8c6dbde6ed28?w=500', brand: 'Forest Essentials', stock: 80, rating: 4.6, numReviews: 3200, isFeatured: true },
+  { name: 'Philips Hair Dryer 2000W', description: 'ThermoProtect technology, ionic conditioning, 2 speed and 3 heat settings.', price: 1499, originalPrice: 2499, category: 'Beauty', image: 'https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=500', brand: 'Philips', stock: 100, rating: 4.4, numReviews: 8700, isFeatured: false },
+  { name: 'WOW Onion Hair Oil 200ml', description: 'Reduces hair fall, promotes growth, blend of 8 essential oils.', price: 449, originalPrice: 699, category: 'Beauty', image: 'https://images.unsplash.com/photo-1526758097130-bab247274f58?w=500', brand: 'WOW', stock: 250, rating: 4.2, numReviews: 31000, isFeatured: true },
+  { name: 'Nykaa Eyeshadow Palette 12 Shades', description: '12 highly pigmented shades, blend of matte and shimmer, long lasting wear.', price: 799, originalPrice: 1299, category: 'Beauty', image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500', brand: 'Nykaa', stock: 120, rating: 4.3, numReviews: 7600, isFeatured: false },
+  { name: 'Prestige Electric Kettle 1.5L', description: '1500W, auto shut-off, boil-dry protection, stainless steel inner body.', price: 799, originalPrice: 1299, category: 'Home', image: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500', brand: 'Prestige', stock: 200, rating: 4.4, numReviews: 12000, isFeatured: false },
+  { name: 'Solimo Cotton Bed Sheet King Size', description: 'King size, 100% cotton, 3-piece set with 2 pillow covers, soft finish.', price: 1299, originalPrice: 2499, category: 'Home', image: 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=500', brand: 'Solimo', stock: 150, rating: 4.3, numReviews: 14000, isFeatured: true },
+  { name: 'Philips LED Bulb 9W Pack of 6', description: 'Energy saving, 900 lumens, cool daylight, 2 year warranty included.', price: 599, originalPrice: 899, category: 'Home', image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500', brand: 'Philips', stock: 400, rating: 4.5, numReviews: 22000, isFeatured: false },
+  { name: 'Milton Casserole 3-Piece Set', description: 'Stainless steel hot pot, insulated, keeps food warm for 6 hours.', price: 1499, originalPrice: 2499, category: 'Home', image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500', brand: 'Milton', stock: 100, rating: 4.4, numReviews: 6700, isFeatured: false },
+  { name: 'Wipro LED Desk Lamp', description: 'Touch dimmer, USB charging port, eye-care technology, flexible neck.', price: 1299, originalPrice: 1999, category: 'Home', image: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500', brand: 'Wipro', stock: 80, rating: 4.2, numReviews: 3400, isFeatured: true },
+  { name: 'LEGO Classic Creative Bricks 484pcs', description: 'Build anything you imagine, compatible with all LEGO sets, ages 4 and above.', price: 2499, originalPrice: 3499, category: 'Toys', image: 'https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=500', brand: 'LEGO', stock: 100, rating: 4.8, numReviews: 8900, isFeatured: true },
+  { name: 'Funskool Monopoly Board Game', description: 'Classic property trading game, 2-8 players, ages 8 and above, family fun.', price: 999, originalPrice: 1499, category: 'Toys', image: 'https://images.unsplash.com/photo-1606503153255-59d5e417b83b?w=500', brand: 'Funskool', stock: 80, rating: 4.5, numReviews: 6700, isFeatured: false },
+  { name: 'Hot Wheels 20-Car Gift Pack', description: 'Assorted die-cast cars, 1:64 scale, collectible designs, ages 3 and above.', price: 799, originalPrice: 1299, category: 'Toys', image: 'https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=500', brand: 'Hot Wheels', stock: 200, rating: 4.6, numReviews: 15000, isFeatured: false },
+  { name: 'Rubiks Cube 3x3 Original', description: 'The original speed cube, smooth rotation, vibrant colors, ages 8 and above.', price: 399, originalPrice: 699, category: 'Toys', image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=500', brand: 'Rubiks', stock: 300, rating: 4.4, numReviews: 21000, isFeatured: true },
 ];
 
 const seedDB = async () => {
@@ -73,7 +68,7 @@ const seedDB = async () => {
     await Product.insertMany(products);
     await User.create({ name: 'Admin User', email: 'admin@store.com', password: 'admin123', isAdmin: true });
     await User.create({ name: 'John Doe', email: 'john@example.com', password: 'john123' });
-    console.log('✅ Database seeded!');
+    console.log('✅ Database seeded with ' + products.length + ' products!');
     console.log('👤 Admin: admin@store.com / admin123');
     console.log('👤 User:  john@example.com / john123');
     process.exit(0);
