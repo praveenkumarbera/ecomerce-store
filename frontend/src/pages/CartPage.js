@@ -20,8 +20,8 @@ const CartPage = () => {
     );
   }
 
-  const shipping = total > 100 ? 0 : 10;
-  const tax = total * 0.08;
+  const shipping = total > 999 ? 0 : 99;
+  const tax = total * 0.18;
   const grandTotal = total + shipping + tax;
 
   return (
@@ -41,25 +41,25 @@ const CartPage = () => {
                 <Link to={`/products/${item._id}`}>{item.name}</Link>
                 <p className="item-category">{item.category}</p>
               </div>
-              <div className="cart-item-price">${item.price.toFixed(2)}</div>
+              <div className="cart-item-price">₹{Math.round(item.price).toLocaleString('en-IN')}</div>
               <div className="qty-selector">
                 <button onClick={() => item.quantity > 1 ? dispatch({ type: 'UPDATE_QTY', payload: { id: item._id, qty: item.quantity - 1 } }) : dispatch({ type: 'REMOVE_ITEM', payload: item._id })}>−</button>
                 <span>{item.quantity}</span>
                 <button onClick={() => dispatch({ type: 'UPDATE_QTY', payload: { id: item._id, qty: item.quantity + 1 } })}>+</button>
               </div>
-              <div className="cart-item-subtotal">${(item.price * item.quantity).toFixed(2)}</div>
+              <div className="cart-item-subtotal">₹{Math.round(item.price * item.quantity).toLocaleString('en-IN')}</div>
               <button className="remove-btn" onClick={() => dispatch({ type: 'REMOVE_ITEM', payload: item._id })}>✕</button>
             </div>
           ))}
         </div>
         <div className="cart-summary">
           <h2>Order Summary</h2>
-          <div className="summary-row"><span>Subtotal</span><span>${total.toFixed(2)}</span></div>
-          <div className="summary-row"><span>Shipping</span><span>{shipping === 0 ? <span className="free">FREE</span> : `$${shipping.toFixed(2)}`}</span></div>
-          <div className="summary-row"><span>Tax (8%)</span><span>${tax.toFixed(2)}</span></div>
+          <div className="summary-row"><span>Subtotal</span><span>₹{Math.round(total).toLocaleString('en-IN')}</span></div>
+          <div className="summary-row"><span>Shipping</span><span>{shipping === 0 ? <span className="free">FREE</span> : `₹${shipping}`}</span></div>
+          <div className="summary-row"><span>Tax (18% GST)</span><span>₹{Math.round(tax).toLocaleString('en-IN')}</span></div>
           <div className="summary-divider" />
-          <div className="summary-row total"><span>Total</span><span>${grandTotal.toFixed(2)}</span></div>
-          {total < 100 && <p className="free-shipping-note">Add ${(100 - total).toFixed(2)} more for free shipping!</p>}
+          <div className="summary-row total"><span>Total</span><span>₹{Math.round(grandTotal).toLocaleString('en-IN')}</span></div>
+          {total < 999 && <p className="free-shipping-note">Add ₹{Math.round(999 - total).toLocaleString('en-IN')} more for free shipping!</p>}
           <button className="btn btn-primary checkout-btn" onClick={() => navigate('/checkout')}>Proceed to Checkout →</button>
           <button className="btn btn-outline clear-btn" onClick={() => dispatch({ type: 'CLEAR_CART' })}>Clear Cart</button>
         </div>

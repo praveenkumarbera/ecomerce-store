@@ -58,7 +58,7 @@ const OrdersPage = () => {
                     <span>•</span>
                     <span>{order.isPaid ? '✅ Paid' : '⏳ Pending Payment'}</span>
                   </div>
-                  <span className="order-total">${order.totalPrice.toFixed(2)}</span>
+                  <span className="order-total">₹{Math.round(order.totalPrice).toLocaleString('en-IN')}</span>
                 </div>
               </div>
             ))}

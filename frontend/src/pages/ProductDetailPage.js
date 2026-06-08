@@ -45,8 +45,8 @@ const ProductDetailPage = () => {
             <span>{product.rating.toFixed(1)} ({product.numReviews} reviews)</span>
           </div>
           <div className="detail-price">
-            <span className="detail-current-price">${product.price.toFixed(2)}</span>
-            {product.originalPrice && <span className="detail-original-price">${product.originalPrice.toFixed(2)}</span>}
+            <span className="detail-current-price">₹{Math.round(product.price).toLocaleString('en-IN')}</span>
+            {product.originalPrice && <span className="detail-original-price">₹{Math.round(product.originalPrice).toLocaleString('en-IN')}</span>}
             {discount && <span className="detail-saving">Save {discount}%</span>}
           </div>
           <p className="detail-description">{product.description}</p>

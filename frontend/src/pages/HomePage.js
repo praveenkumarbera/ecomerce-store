@@ -83,7 +83,7 @@ const HomePage = () => {
       <section className="promo-banner">
         <div className="container">
           <div className="promo-content">
-            <h2>Free Shipping on Orders Over $100</h2>
+            <h2>Free Shipping on Orders Over ₹999</h2>
             <p>Plus easy 30-day returns and secure checkout</p>
             <Link to="/products" className="btn btn-primary">Start Shopping</Link>
           </div>
