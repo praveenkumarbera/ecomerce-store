@@ -1,0 +1,26 @@
+.product-detail { padding: 40px 24px 80px; }
+.back-link { display: inline-block; color: var(--gray-600); font-size: 0.9rem; margin-bottom: 32px; transition: var(--transition); text-decoration: none; }
+.back-link:hover { color: var(--accent); }
+.product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.main-image { border-radius: var(--radius); overflow: hidden; position: relative; box-shadow: var(--shadow-lg); }
+.main-image img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.discount-badge.large { top: 20px; left: 20px; font-size: 0.9rem; padding: 6px 14px; background: var(--accent); color: white; border-radius: 20px; position: absolute; font-weight: 700; }
+.detail-category { font-size: 0.8rem; font-weight: 600; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 10px; }
+.product-detail-info h1 { font-size: 2rem; line-height: 1.3; margin-bottom: 16px; }
+.detail-rating { color: var(--gold); font-size: 1.1rem; margin-bottom: 24px; }
+.detail-rating span { color: var(--gray-600); font-size: 0.9rem; margin-left: 8px; }
+.detail-price { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.detail-current-price { font-size: 2.2rem; font-weight: 700; color: var(--primary); }
+.detail-original-price { font-size: 1.1rem; color: var(--gray-600); text-decoration: line-through; }
+.detail-saving { background: #e8f9ee; color: var(--success); padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; }
+.detail-description { color: var(--gray-600); line-height: 1.8; margin-bottom: 28px; }
+.detail-meta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; font-size: 0.95rem; }
+.in-stock { color: var(--success); font-weight: 600; }
+.out-stock { color: var(--accent); font-weight: 600; }
+.detail-actions { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.qty-selector { display: flex; align-items: center; border: 2px solid var(--gray-200); border-radius: var(--radius-sm); overflow: hidden; }
+.qty-selector button { width: 42px; height: 48px; background: var(--gray-100); font-size: 1.3rem; border: none; cursor: pointer; }
+.qty-selector span { padding: 0 24px; font-size: 1.1rem; font-weight: 700; }
+.add-to-cart-large { flex: 1; padding: 14px 28px !important; }
+.view-cart-btn { width: 100%; text-align: center; margin-top: 8px; display: block; padding: 14px 28px; }
+@media (max-width: 768px) { .product-detail-grid { grid-template-columns: 1fr; gap: 32px; } }
